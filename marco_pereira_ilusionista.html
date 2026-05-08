@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marco Pereira | Ilusionista </title>
+    <meta name="description"
+        content="Marco Pereira é um ilusionista profissional especializado em eventos corporativos, casamentos, teatro e magia de proximidade (close-up). Surpreenda os seus convidados!">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-color: #030305;
+            --bg-light: #0d0d12;
+            --text-primary: #f5f5f7;
+            --text-secondary: #a1a1aa;
+            --accent-gold: #d4af37;
+            --accent-gold-dark: #b5952f;
+            --glass-bg: rgba(20, 20, 25, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .brand-font {
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        /* Utilities */
+        .section-padding {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+        }
+
+        /* Glassmorphism Button */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            border-radius: 4px;
+            text-decoration: none;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background: var(--accent-gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.5rem 2rem;
+            background: transparent;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Cinzel', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #inicio {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(3, 3, 5, 0.4) 0%, rgba(3, 3, 5, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Acerca Section */
+        #acerca {
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        #acerca .section-title::after {
+            left: 0;
+            transform: none;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            position: relative;
+            max-width: 75%;
+            margin: 0 auto;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 4px;
+            filter: grayscale(20%) contrast(110%);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent-gold);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        /* Espetáculos Section */
+        #espetaculos {
+            background-color: var(--bg-light);
+        }
+
+        .shows-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .show-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            group: hover;
+        }
+
+        .show-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .show-img-container {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .show-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .show-card:hover .show-img-container img {
+            transform: scale(1.1);
+        }
+
+        .show-img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(13, 13, 18, 1) 0%, rgba(13, 13, 18, 0) 100%);
+        }
+
+        .show-content {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .show-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .show-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .show-icon {
+            font-size: 2rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Galeria Section (Asymmetric Grid) */
+        #galeria {
+            background-color: var(--bg-color);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 1rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+            filter: grayscale(30%);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .item-1 {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .item-2 {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .item-3 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-4 {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .item-5 {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .item-6 {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        /* Testemunhos Section */
+        #testemunhos {
+            background-color: var(--bg-light);
+            background-image: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            color: rgba(212, 175, 55, 0.1);
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-info h4 {
+            color: var(--text-primary);
+            font-size: 1.1rem;
+        }
+
+        .author-info p {
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Contacto Section */
+        #contacto {
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--accent-gold);
+            color: var(--bg-color);
+        }
+
+        .contact-details h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+
+        .contact-details p,
+        .contact-details a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-details a:hover {
+            color: var(--accent-gold);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-gold);
+            border-color: var(--accent-gold);
+            color: var(--bg-color);
+            transform: translateY(-3px);
+        }
+
+        .contact-form {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #010101;
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Modal Privacidade */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal:target {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-light);
+            border: 1px solid var(--glass-border);
+            padding: 3rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .modal-close:hover {
+            color: var(--accent-gold);
+        }
+
+        .modal-body h3 {
+            color: var(--accent-gold);
+            margin-top: 2rem;
+            margin-bottom: 0.8rem;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .modal-body p, .modal-body li {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .modal-body ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .about-grid,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .item-1 {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .item-2 {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: var(--bg-light);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s ease;
+                border-left: 1px solid var(--glass-border);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-content">
+            <a href="#inicio" class="logo">MARCO <span class="gold-text">PEREIRA</span></a>
+            <ul class="nav-links">
+                <li><a href="#acerca">Acerca</a></li>
+                <li><a href="#espetaculos">Espetáculos</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#testemunhos">Testemunhos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio">
+        <video autoplay loop muted playsinline class="hero-video">
+            <source src="Make_a_cinematic_transition_no_watermark.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="hero-subtitle">O Impossível Torna-se Real</span>
+            <h1 class="hero-title">A Arte da <span class="gold-text">Ilusão</span></h1>
+            <p class="hero-description">Marco Pereira traz mistério, elegância e momentos inesquecíveis ao seu evento.
+                Uma experiência imersiva de magia de classe mundial em Portugal.</p>
+            <a href="#contacto" class="btn">Reservar Espetáculo</a>
+        </div>
+    </section>
+
+    <!-- Acerca Section -->
+    <section id="acerca" class="section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image animate-on-scroll">
+                    <!-- Usar uma das imagens da galeria ou similar como fallback -->
+                    <img src="profile-pic(3).png" alt="Marco Pereira Ilusionista">
+                </div>
+                <div class="about-text animate-on-scroll" style="transition-delay: 0.2s;">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">
+                        Marco Pereira
+                    </h2>
+                    <p>Com 7 anos de experiência no mundo do ilusionismo profissional, desenvolvi uma abordagem
+                        artística que combina técnica, emoção e narrativa visual. O meu trabalho centra-se na
+                        criação de experiências memoráveis, onde cada detalhe é pensado para envolver o público e
+                        elevar o impacto de cada atuação.</p>
+                    <p>Ao longo do meu percurso, especializei-me em diferentes vertentes da magia, adaptando cada
+                        performance ao contexto e ao público. As minhas especialidades incluem close-up para eventos
+                        exclusivos, magia de palco para audiências maiores e mentalismo, onde a psicologia, a
+                        perceção e o mistério se cruzam de forma subtil e elegante.</p>
+                    <p>A minha base técnica e artística foi construída através de formação na Escola de Magia do
+                        Porto, onde aprofundei fundamentos clássicos e técnicas contemporâneas, sempre com foco na
+                        excelência, no rigor e na evolução constante.</p>
+                    <p>Hoje, coloco esta experiência ao serviço de marcas, empresas e eventos privados que procuram
+                        mais do que entretenimento: procuram impacto, sofisticação e momentos verdadeiramente
+                        inesquecíveis.</p>
+                    <div style="margin-top: 2rem;">
+                        <a href="#espetaculos" class="gold-text"
+                            style="text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; text-transform: uppercase; letter-spacing: 1px;">
+                            Descobrir Formatos <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Espetáculos Section -->
+    <section id="espetaculos" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Os Espetáculos</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">Experiências
+                mágicas adaptadas à escala e ao prestígio do seu evento.</p>
+
+            <div class="shows-grid">
+                <!-- Corporate -->
+                <div class="show-card animate-on-scroll">
+
+                    <div class="show-content">
+                        <h3>Eventos Corporativos</h3>
+                        <p>Eleve o jantar de gala da sua empresa ou lançamento de marca. Magia sofisticada que quebra o
+                            gelo e fomenta o networking entre os convidados.</p>
+                    </div>
+                </div>
+
+                <!-- Weddings -->
+                <div class="show-card animate-on-scroll" style="transition-delay: 0.1s;">
+
+                    <div class="show-content">
+                        <i class="fas fa-rings show-icon"></i>
+                        <h3>Casamentos</h3>
+                        <p>Adicione um toque de magia ao seu dia especial. Entretenimento elegante durante o cocktail ou
+                            copo d'água que os seus convidados nunca esquecerão.</p>
+                    </div>
+                </div>
+
+                <!-- Close-up -->
+                <div class="show-card animate-on-scroll" style="transition-delay: 0.2s;">
+
+                    <div class="show-content">
+                        <i class="fas fa-hands-sparkles show-icon"></i>
+                        <h3>Magia Close-up</h3>
+                        <p>O impossível a centímetros dos seus olhos. Magia intimista com cartas, moedas e objetos
+                            comuns, perfeita para grupos pequenos e receções.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeria Section -->
+    <section id="galeria" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Galeria</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item item-1 animate-on-scroll">
+                    <img src="DSC04432.jpg" alt="Galeria Imagem 1">
+                </div>
+                <div class="gallery-item item-2 animate-on-scroll" style="transition-delay: 0.1s;">
+                    <img src="IMG-20230523-WA0012.jpg" alt="Galeria Imagem 2">
+                </div>
+                <div class="gallery-item item-3 animate-on-scroll" style="transition-delay: 0.2s;">
+                    <img src="vlcsnap-2023-12-08-12h48m15s510.jpg" alt="Galeria Imagem 3">
+                </div>
+                <div class="gallery-item item-4 animate-on-scroll" style="transition-delay: 0.3s;">
+                    <img src="vlcsnap-2023-12-08-12h50m38s690.jpg" alt="Galeria Imagem 4">
+                </div>
+                <div class="gallery-item item-5 animate-on-scroll" style="transition-delay: 0.4s;">
+                    <img src="vlcsnap-2023-12-08-12h50m53s127.jpg" alt="Galeria Imagem 5">
+                </div>
+                <div class="gallery-item item-6 animate-on-scroll" style="transition-delay: 0.5s;">
+                    <img src="WhatsApp Image 2026-01-25 at 16.12.36 (1).jpeg" alt="Galeria Imagem 6">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testemunhos Section -->
+    <section id="testemunhos" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">O Que Dizem</h2>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"Absolutamente brilhante! O Marco atuou na festa de Natal da nossa
+                        empresa e todos ficaram de boca aberta. O profissionalismo e a capacidade de interagir com o
+                        público são excecionais."</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Joana Silva</h4>
+                            <p>Diretora de RH, TechNova</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll" style="transition-delay: 0.1s;">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"Contratámos o Marco para o nosso casamento e foi a melhor decisão que
+                        tomámos. A magia durante o cocktail garantiu que os convidados estivessem sempre entretidos e
+                        surpreendidos!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Tiago & Mariana</h4>
+                            <p>Casamento no Estoril</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll" style="transition-delay: 0.2s;">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <p class="testimonial-text">"Um espetáculo de nível internacional. O Marco não faz apenas magia, ele
+                        cria uma atmosfera de mistério e fascínio que prende a atenção do primeiro ao último minuto."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-info">
+                            <h4>Pedro Alves</h4>
+                            <p>Produtor de Eventos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Reservar o Impossível</h2>
+
+            <div class="contact-container">
+                <div class="contact-info animate-on-scroll">
+                    <p style="color: var(--text-secondary); margin-bottom: 2rem;">Entre em contacto para verificar
+                        disponibilidade e solicitar um orçamento personalizado para o seu evento.</p>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Telemóvel</h4>
+                            <a href="tel:+351910053550">910 053 550</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:marcopereirailusionismo@gmail.com">marcopereirailusionismo@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Instagram</h4>
+                            <a href="https://instagram.com/marcopereirailusionismo" target="_blank">marcopereirailusionismo@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>
+            &copy; 2026 Marco Pereira Ilusionista. Todos os direitos reservados. 
+            <span style="margin: 0 10px; color: rgba(255,255,255,0.2);">|</span> 
+            <a href="#privacidade" style="color: var(--accent-gold); text-decoration: none; font-size: 0.85rem; transition: color 0.3s ease;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='var(--accent-gold)'">Política de Privacidade</a>
+        </p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        const navLinksItems = document.querySelectorAll('.nav-links a');
+
+        mobileBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        navLinksItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileBtn.querySelector('i').classList.remove('fa-times');
+                mobileBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+
+    <!-- Modal Política de Privacidade -->
+    <div id="privacidade" class="modal">
+        <div class="modal-content">
+            <a href="#" class="modal-close" title="Fechar"><i class="fas fa-times"></i></a>
+            <h2 style="color: var(--accent-gold); margin-bottom: 2rem; font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 600; border-bottom: 1px solid var(--glass-border); padding-bottom: 1rem;">Política de Privacidade | Marco Pereira Ilusionismo</h2>
+            <div class="modal-body">
+                <p>A presente Política de Privacidade descreve como as informações pessoais são recolhidas, utilizadas e protegidas ao visitar ou interagir com o site de <strong>Marco Pereira — Ilusionismo</strong>.</p>
+                
+                <h3>1. Informações que Recolhemos</h3>
+                <p>Quando interage connosco através do site, poderemos recolher as seguintes informações:</p>
+                <ul>
+                    <li><strong>Dados de Contacto:</strong> Nome, endereço de e-mail e número de telefone (quando fornecidos voluntariamente através dos links de contacto).</li>
+                    <li><strong>Dados de Navegação:</strong> Informações técnicas automáticas, como endereço IP, tipo de navegador e páginas visitadas (recolhidas para fins estatísticos e de melhoria da experiência do utilizador).</li>
+                </ul>
+
+                <h3>2. Finalidade do Tratamento de Dados</h3>
+                <p>Os dados recolhidos destinam-se exclusivamente a:</p>
+                <ul>
+                    <li>Responder a pedidos de orçamento e informações sobre serviços.</li>
+                    <li>Agendamento de reuniões ou espetáculos.</li>
+                    <li>Comunicação direta relacionada com a prestação de serviços contratados.</li>
+                    <li>Análise estatística para melhorar o desempenho do site.</li>
+                </ul>
+
+                <h3>3. Partilha de Dados</h3>
+                <p>Marco Pereira compromete-se a não vender, alugar ou partilhar os seus dados pessoais com terceiros para fins de marketing. Os dados apenas serão partilhados se for estritamente necessário para o cumprimento de obrigações legais.</p>
+
+                <h3>4. Conservação de Dados</h3>
+                <p>As informações pessoais serão conservadas apenas durante o período necessário para as finalidades para as quais foram recolhidas, ou conforme exigido por lei.</p>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
